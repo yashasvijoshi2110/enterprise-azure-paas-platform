@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ ticket.incident_number }}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>{{ ticket.incident_number }}</h1>
+                <p>{{ ticket.title }}</p>
+            </div>
+
+            <span class="status-badge">
+                {{ ticket.status }}
+            </span>
+        </div>
+
+        <div class="ticket-details">
+            <div>
+                <strong>Affected service</strong>
+                <p>{{ ticket.service }}</p>
+            </div>
+
+            <div>
+                <strong>Category</strong>
+                <p>{{ ticket.category }}</p>
+            </div>
+
+            <div>
+                <strong>Priority</strong>
+                <p>{{ ticket.priority }}</p>
+            </div>
+
+            <div>
+                <strong>Created</strong>
+                <p>{{ ticket.created_at.strftime('%d %b %Y %H:%M') }}</p>
+            </div>
+        </div>
+
+        <div class="description-section">
+            <h2>Issue description</h2>
+            <p>{{ ticket.description }}</p>
+        </div>
+
+        <div class="status-section">
+            <h2>Update ticket status</h2>
+
+            <form
+                method="POST"
+                action="{{ url_for('ticket_detail', ticket_id=ticket.id) }}"
+            >
+                <label for="status">Status</label>
+
+                <select id="status" name="status" required>
+                    <option
+                        value="Open"
+                        {% if ticket.status == "Open" %}selected{% endif %}
+                    >
+                        Open
+                    </option>
+
+                    <option
+                        value="In Progress"
+                        {% if ticket.status == "In Progress" %}selected{% endif %}
+                    >
+                        In Progress
+                    </option>
+
+                    <option
+                        value="Pending Customer"
+                        {% if ticket.status == "Pending Customer" %}selected{% endif %}
+                    >
+                        Pending Customer
+                    </option>
+
+                    <option
+                        value="Resolved"
+                        {% if ticket.status == "Resolved" %}selected{% endif %}
+                    >
+                        Resolved
+                    </option>
+                </select>
+
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+
+        <p class="back-link">
+            <a href="{{ url_for('list_tickets') }}">
+                Return to ticket dashboard
+            </a>
+        </p>
+    </div>
+</body>
+</html>

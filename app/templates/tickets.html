@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Support Tickets</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Support Tickets</h1>
+                <p>View and track all submitted incidents.</p>
+            </div>
+
+            <a class="button-link" href="{{ url_for('create_ticket') }}">
+                Create Ticket
+            </a>
+        </div>
+
+        {% if tickets %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Title</th>
+                            <th>Service</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                            <tr>
+                                <<td>
+    <a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">
+        {{ ticket.incident_number }}
+    </a>
+</td>
+                                <td>{{ ticket.title }}</td>
+                                <td>{{ ticket.service }}</td>
+                                <td>{{ ticket.priority }}</td>
+                                <td>{{ ticket.status }}</td>
+                                <td>
+                                    {{ ticket.created_at.strftime('%d %b %Y %H:%M') }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h2>No tickets found</h2>
+                <p>Create your first support ticket to see it here.</p>
+            </div>
+        {% endif %}
+
+        <p class="back-link">
+            <a href="{{ url_for('home') }}">Return to home page</a>
+        </p>
+    </div>
+</body>
+</html>
